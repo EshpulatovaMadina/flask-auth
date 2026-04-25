@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Your notes{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>New note</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="field">
+      {{ form.body.label }}
+      {{ form.body(class_="input textarea", rows=4, placeholder="Write something...") }}
+      {% for error in form.body.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    {{ form.submit(class_="btn btn-primary") }}
+  </form>
+</section>
+
+<section>
+  <h2 class="section-title">Your notes</h2>
+  {% if notes %}
+    <ul class="note-list">
+      {% for note in notes %}
+        <li class="note">
+          <p class="note-body">{{ note.body }}</p>
+          <div class="note-meta">
+            <time datetime="{{ note.created_at.isoformat() }}">
+              {{ note.created_at.strftime('%Y-%m-%d %H:%M') }}
+            </time>
+            <form method="post" action="{{ url_for('notes.delete_note', note_id=note.id) }}" class="inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button type="submit" class="btn btn-ghost btn-sm">Delete</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="aux">You don't have any notes yet. Use the form above to add your first one.</p>
+  {% endif %}
+</section>
+{% endblock %}

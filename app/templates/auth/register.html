@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Sign up &middot; Notes{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>Create your account</h2>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      {{ form.username.label }}
+      {{ form.username(class_="input", autocomplete="username") }}
+      {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.email.label }}
+      {{ form.email(class_="input", autocomplete="email") }}
+      {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.password.label }}
+      {{ form.password(class_="input", autocomplete="new-password") }}
+      {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.confirm.label }}
+      {{ form.confirm(class_="input", autocomplete="new-password") }}
+      {% for error in form.confirm.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+
+    {{ form.submit(class_="btn btn-primary btn-block") }}
+  </form>
+
+  <p class="aux">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+</section>
+{% endblock %}

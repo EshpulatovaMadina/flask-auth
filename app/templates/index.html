@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Welcome &middot; Notes{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>A small, secure place for your notes.</h1>
+  <p>
+    Sign up to write and store your text notes behind a private login.
+    Your password is hashed, your sessions are protected, and only you can see what you wrote.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create an account</a>
+    <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">I already have one</a>
+  </div>
+</section>
+{% endblock %}
